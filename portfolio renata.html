@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renata Aguillar • Fisioterapeuta</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f8f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .portfolio-card {
+            max-width: 1100px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        /* seções herdam do card */
+        .section {
+            padding: 2.5rem 2.8rem;
+            border-bottom: 1px solid #e5efe5;
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        /* topo hero sem foto */
+        .hero {
+            background: linear-gradient(145deg, #e1f0e6 0%, #f0f7f2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .name {
+            font-size: 3.5rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #1c3e3a;
+            line-height: 1.1;
+            margin-bottom: 0.25rem;
+        }
+
+        .profession {
+            font-size: 1.5rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: #43766b;
+            margin-bottom: 1.5rem;
+        }
+
+        .tagline {
+            font-size: 1.8rem;
+            font-weight: 350;
+            color: #28574d;
+            margin-bottom: 1rem;
+        }
+
+        .subtagline {
+            font-size: 1.2rem;
+            color: #3f6b60;
+            margin-bottom: 2.2rem;
+            font-style: italic;
+        }
+
+        .badge-exp {
+            display: inline-block;
+            background-color: #28574d;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.6rem 2rem;
+            border-radius: 40px;
+            box-shadow: 0 4px 8px rgba(0,50,30,0.15);
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border: none;
+            cursor: default; /* não é interativo de verdade, apenas visual */
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.1s ease;
+        }
+
+        .btn-primary {
+            background-color: #1c3e3a;
+            color: white;
+            box-shadow: 0 8px 18px rgba(28,62,58,0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #1c3e3a;
+            color: #1c3e3a;
+        }
+
+        .btn i {
+            font-size: 1.2rem;
+        }
+
+        /* sobre / perfil */
+        .profile-grid {
+            display: flex;
+            gap: 2.5rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .profile-left {
+            flex: 2;
+            min-width: 280px;
+        }
+
+        .profile-right {
+            flex: 1;
+            min-width: 220px;
+            background-color: #f2faf5;
+            border-radius: 2rem;
+            padding: 1.8rem 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 450;
+            color: #1c3e3a;
+            margin-bottom: 1rem;
+            border-left: 8px solid #78b9a8;
+            padding-left: 1.3rem;
+        }
+
+        .profile-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #2c4d46;
+            margin-bottom: 1.8rem;
+        }
+
+        .destaque-lista {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .destaque-lista li {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            color: #1f4a40;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .destaque-lista i {
+            color: #5b8b7c;
+            width: 1.6rem;
+            font-size: 1.3rem;
+        }
+
+        .instituicao {
+            font-weight: 600;
+            color: #0b2e28;
+        }
+
+        .badge-years {
+            background-color: #e1f0e6;
+            border-radius: 50px;
+            padding: 0.5rem 1.2rem;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #1d493e;
+            display: inline-block;
+            margin: 1rem 0;
+        }
+
+        .info-local {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-local span {
+            font-size: 1.1rem;
+            color: #1e4a41;
+        }
+
+        .info-local i {
+            width: 1.8rem;
+            color: #2c7a66;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            background: #d6ece2;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            color: #1d493e;
+            font-weight: 500;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        .whatsapp-block {
+            background-color: #daf1e4;
+            border-radius: 30px;
+            padding: 1.2rem 1.8rem;
+            margin-top: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .whatsapp-block .phone {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #075e54;
+            letter-spacing: 1px;
+        }
+
+        /* especialidades cards */
+        .especialidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .especialidade-card {
+            background-color: #f8fefb;
+            border-radius: 1.8rem;
+            padding: 1.8rem 1.5rem;
+            border: 1px solid #d5eee3;
+            transition: 0.2s;
+        }
+
+        .card-title {
+            font-size: 1.7rem;
+            font-weight: 450;
+            color: #1f594b;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-desc {
+            color: #2d5b4f;
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 1.2rem;
+        }
+
+        .topicos {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .topicos li {
+            background: #e1efe9;
+            color: #1f4f43;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* neuro funcional + saúde do idoso */
+        .destaque-duplo {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .subcard {
+            background-color: #ecf9f2;
+            border-radius: 1.5rem;
+            padding: 1.8rem 2rem;
+        }
+
+        .subcard h3 {
+            font-size: 1.8rem;
+            color: #215f51;
+            margin-bottom: 0.8rem;
+        }
+
+        .lista-check {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .lista-check li {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #1d5547;
+            font-size: 1.1rem;
+        }
+
+        .lista-check i {
+            color: #2f8b75;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #729987;
+        }
+
+        /* link replit fake */
+        .dominio-fake {
+            font-size: 0.85rem;
+            color: #90aa9f;
+            margin-top: 1rem;
+            border-top: 1px dashed #c5dfd4;
+            padding-top: 1rem;
+            text-align: right;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #c4e0d6;
+            margin: 1rem 0;
+        }
+
+        /* mobile */
+        @media (max-width: 600px) {
+            .section { padding: 2rem 1.5rem; }
+            .name { font-size: 2.8rem; }
+            .profession { font-size: 1.2rem; letter-spacing: 0.2em; }
+            .tagline { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-card">
+        <!-- HERO (exatamente como referência: sem foto) -->
+        <div class="section hero">
+            <div class="hero-content">
+                <h1 class="name">Renata Aguillar</h1>
+                <div class="profession">FISIOTERAPEUTA</div>
+                <div class="tagline">Saúde e Reabilitação com Excelência</div>
+                <div class="subtagline">Restaurando movimentos, renovando vidas.</div>
+                <div class="badge-exp">
+                    <i class="fas fa-star" style="margin-right: 8px;"></i> 11 anos de experiência clínica
+                </div>
+                <div class="cta-buttons">
+                    <span class="btn btn-primary"><i class="fas fa-calendar-check"></i> Agendar Avaliação</span>
+                    <span class="btn btn-outline"><i class="fas fa-stethoscope"></i> Conhecer Especialidades</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOBRE A PROFISSIONAL (com formatação idem imagem: 11 anos, UENP, pós) -->
+        <div class="section">
+            <h2 class="section-title">Sobre a profissional</h2>
+            <div class="profile-grid">
+                <div class="profile-left">
+                    <p class="profile-text">
+                        <strong>Trajetória dedicada ao cuidado e reabilitação</strong>
+                    </p>
+                    <p style="font-size: 1.1rem; color: #27584c; margin-bottom: 1.2rem;">
+                        <i class="fas fa-graduation-cap" style="color:#3d7b6a; margin-right: 8px;"></i> 
+                        <span class="instituicao">Formada há 11 anos pela Universidade Estadual do Norte do Paraná (UENP)</span> – instituição de referência na área da saúde.
+                    </p>
+                    <p style="font-size: 1.1rem; color: #27584c; margin-bottom: 1rem;">
+                        <i class="fas fa-certificate" style="color:#3d7b6a; margin-right: 8px;"></i> 
+                        <strong>Pós-graduada em Fisioterapia Neurofuncional Adulto e Infantil</strong>
+                    </p>
+                    <ul class="destaque-lista">
+                        <li><i class="fas fa-briefcase"></i> Experiência em <strong>ortopedia</strong> (clínica particular)</li>
+                        <li><i class="fas fa-brain"></i> Atuação em <strong>neurofuncional</strong> (clínica e APAE)</li>
+                        <li><i class="fas fa-heart"></i> <strong>Saúde do idoso</strong> (clínica e ILPI – Instituição de Longa Permanência)</li>
+                    </ul>
+                </div>
+                <div class="profile-right">
+                    <span class="badge-years"><i class="fas fa-clock"></i> 11 anos dedicados</span>
+                    <div class="info-local">
+                        <span><i class="fas fa-map-marker-alt"></i> Atendimento: Garça e Marília</span>
+                        <span><i class="fas fa-id-card"></i> @renata.aguillarfisio</span>
+                    </div>
+                    <div class="social-link">
+                        <i class="fab fa-instagram"></i> renata.aguillarfisio
+                    </div>
+                    <div class="whatsapp-block">
+                        <span style="display: flex; align-items: center; gap: 6px;"><i class="fab fa-whatsapp" style="font-size: 1.6rem; color: #075e54;"></i>Whatsapp</span>
+                        <span class="phone">14 98183-2576</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ESPECIALIDADES CLÍNICAS (cards baseados nas imagens) -->
+        <div class="section">
+            <h2 class="section-title">Especialidades Clínicas</h2>
+            <p style="font-size: 1.1rem; color: #3f6b60; margin-bottom: 1rem;">Atendimento especializado com técnicas baseadas em evidências para diferentes necessidades.</p>
+            <div class="especialidades-grid">
+                <!-- Ortopedia -->
+                <div class="especialidade-card">
+                    <div class="card-title"><i class="fas fa-bone"></i> Ortopedia</div>
+                    <div class="card-desc">Reabilitação de lesões musculoesqueléticas, pós-operatório, dores crônicas e agudas. Foco no alívio da dor e retorno funcional.</div>
+                    <ul class="topicos">
+                        <li>Pós-cirúrgico</li>
+                        <li>Dores na coluna</li>
+                        <li>Lesões esportivas</li>
+                    </ul>
+                </div>
+                <!-- Neurofuncional -->
+                <div class="especialidade-card">
+                    <div class="card-title"><i class="fas fa-brain"></i> Neurofuncional</div>
+                    <div class="card-desc">Atendimento clínico e experiência na APAE. Tratamento de sequelas neurológicas em adultos e crianças para máxima independência.</div>
+                    <ul class="topicos">
+                        <li>AVC (derrame)</li>
+                        <li>Parkinson</li>
+                        <li>Paralisia Cerebral</li>
+                        <li>Adulto e infantil</li>
+                    </ul>
+                </div>
+                <!-- Saúde do Idoso -->
+                <div class="especialidade-card">
+                    <div class="card-title"><i class="fas fa-user-plus"></i> Saúde do Idoso</div>
+                    <div class="card-desc">Experiência em clínicas e Instituições de Longa Permanência (ILPI). Prevenção de quedas, manutenção da mobilidade e autonomia.</div>
+                    <ul class="topicos">
+                        <li>Equilíbrio e marcha</li>
+                        <li>Fortalecimento</li>
+                        <li>Autonomia funcional</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- bloco extra: detalhe neuro + idoso (como na sequência das imagens) -->
+            <div style="margin-top: 2.5rem; background-color: #eef9f2; border-radius: 2rem; padding: 2rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+                    <div style="flex: 1; min-width: 220px;">
+                        <h3 style="font-size: 1.8rem; color: #204e43;"><i class="fas fa-hand-holding-heart" style="color:#2c7a66;"></i> Neurofuncional</h3>
+                        <ul class="lista-check" style="grid-template-columns:1fr;">
+                            <li><i class="fas fa-check-circle"></i> AVC (Derrame)</li>
+                            <li><i class="fas fa-check-circle"></i> Doença de Parkinson</li>
+                            <li><i class="fas fa-check-circle"></i> Paralisia Cerebral</li>
+                            <li><i class="fas fa-check-circle"></i> Experiência APAE</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1; min-width: 220px;">
+                        <h3 style="font-size: 1.8rem; color: #204e43;"><i class="fas fa-umbrella-beach"></i> Saúde do Idoso</h3>
+                        <ul class="lista-check" style="grid-template-columns:1fr;">
+                            <li><i class="fas fa-check-circle"></i> Equilíbrio e Marcha</li>
+                            <li><i class="fas fa-check-circle"></i> Fortalecimento Muscular</li>
+                            <li><i class="fas fa-check-circle"></i> Autonomia Funcional</li>
+                            <li><i class="fas fa-check-circle"></i> ILPI (Longa Permanência)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- final com informações de contato e "ambiente terapêutico" (inspirado na segunda imagem) -->
+        <div class="section" style="background-color: #ecf6f1;">
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                <i class="fas fa-clinic-medical" style="font-size: 2.5rem; color: #2a7a65; margin-bottom: 0.5rem;"></i>
+                <h3 style="font-size: 2rem; color:  #154e41; font-weight: 400;">Ambiente terapêutico acolhedor</h3>
+                <p style="font-size: 1.2rem; color: #316b5c; max-width: 600px;">Atendimento humanizado, pensado para sua reabilitação com excelência.</p>
+                <hr style="width: 150px; margin: 1.5rem auto;">
+                <div style="font-weight: 300; color: #3e6d60;">Renata Aguillar · Fisioterapeuta · CREFITO-3 / XX</div>
+                <div class="dominio-fake">
+                    renata-aguillar-fisio--joice7777.replit.app
+                </div>
+                <!-- pequeno domínio como nas imagens -->
+            </div>
+        </div>
+    </div>
+    <!-- segundo card apenas para exibir mais semblante (opcional, igual imagem) mas o primeiro já contém tudo -->
+    <div style="max-width: 1100px; width:100%; text-align: center; font-size:0.9rem; color: #8fb0a3;">
+        ✦ portfólio inspirado nas imagens · fisioterapeuta Renata Aguillar ✦
+    </div>
+</body>
+</html>
